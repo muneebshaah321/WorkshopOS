@@ -1,5 +1,5 @@
 
-name: C++ Build
+name: WorkshopOS Build
 
 on:
   push:
@@ -15,8 +15,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile C++ program
-        run: g++ -std=c++17 -Wall -o WorkshopOS main.cpp
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Build successful
-        run: echo "C++ project compiled successfully!"
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm install
+
+      - name: Build WorkshopOS
+        working-directory: frontend
+        run: npm run build
