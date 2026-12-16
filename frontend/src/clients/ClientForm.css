@@ -1,0 +1,192 @@
+/* Client tabs + Add/Edit client form. Uses the app's design tokens (ui/tokens.css)
+   so it follows light/dark themes automatically. */
+
+.client-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.client-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.client-tab:hover { background: var(--surface-3); color: var(--text); }
+.client-tab.active { background: var(--primary-soft); color: var(--primary-ink); }
+.client-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.cf-panel { max-width: 920px; }
+
+.cf-section { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
+.cf-section legend { padding: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--text); }
+
+.cf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.cf-grid .cf-field { min-width: 0; }
+.cf-grid .cf-field.cf-full { grid-column: 1 / -1; }
+
+.cf-label { color: var(--text-2); font-size: 12px; font-weight: 700; }
+.cf-label em { color: var(--danger-ink); font-style: normal; }
+.cf-optional { font-weight: 500; color: var(--faint); }
+
+.cf-meta { display: flex; justify-content: space-between; gap: 12px; min-height: 15px; }
+.cf-hint, .cf-count { color: var(--muted); font-size: 11px; }
+.cf-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.cf-error { color: var(--danger-ink); font-size: 11.5px; font-weight: 600; }
+.cf-warning {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--warning-ink);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+}
+
+.cf-field.has-error input,
+.cf-field.has-error select,
+.cf-field.has-error textarea { border-color: var(--danger) !important; }
+
+/* phone: native dial-code select overlaid on a compact face */
+.cf-phone { display: flex; gap: 8px; align-items: stretch; }
+.cf-phone > input { flex: 1; min-width: 0; }
+.cf-dial { position: relative; flex: 0 0 116px; }
+.cf-dial-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 41px;
+  padding: 0 10px 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.cf-dial select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.cf-dial:focus-within .cf-dial-face { border-color: var(--primary-border); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12); }
+
+/* custom city */
+.cf-custom-city { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: stretch; }
+.cf-custom-city input { flex: 1 1 140px; min-width: 0; }
+.cf-custom-error { flex-basis: 100%; }
+
+.cf-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.cf-actions-end { display: flex; gap: 10px; align-items: center; }
+
+/* Vehicle card styles for integrated Client + Vehicle registration */
+.cf-vehicle-card {
+  background: var(--surface-2, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: border-color 0.15s ease;
+}
+
+.cf-vehicle-card:hover {
+  border-color: var(--border-strong, var(--border));
+}
+
+.cf-vehicle-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cf-vehicle-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cf-add-vehicle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px dashed var(--primary-border, #14b8a6);
+  background: var(--primary-soft, rgba(20, 184, 166, 0.1));
+  color: var(--primary-ink, #0f766e);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cf-add-vehicle-btn:hover {
+  background: var(--primary-border, #14b8a6);
+  color: #fff;
+}
+
+/* Read-only list of additional vehicles already on file */
+.cf-extra-vehicles {
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--surface-2, transparent);
+}
+
+.cf-extra-vehicles-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted, var(--text-2));
+  margin-bottom: 10px;
+}
+
+.cf-extra-vehicle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+}
+
+.cf-extra-vehicle-row:first-of-type { border-top: 0; }
+.cf-extra-vehicle-row span { color: var(--muted, var(--text-2)); }
+
+.cf-extra-vehicles-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted, var(--text-2));
+}
+

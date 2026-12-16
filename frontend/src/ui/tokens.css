@@ -1,0 +1,152 @@
+/* =========================================================
+   DESIGN TOKENS — single source of truth for Light & Dark.
+   Every colour in the app resolves to one of these variables,
+   so a theme is defined once and applies everywhere (tables,
+   modals, charts, inline-styled admin screens, toasts…).
+   Contrast notes: every --*-ink / --text* / --muted value is
+   ≥ 4.5:1 on --surface and --surface-2 in its theme.
+========================================================= */
+:root {
+  color-scheme: light;
+
+  /* canvas & surfaces */
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #f8fafb;
+  --surface-3: #eef1f4;
+  --field: #ffffff;
+  --overlay: rgba(15, 23, 32, 0.52);
+
+  /* lines */
+  --border: #e1e6eb;
+  --border-strong: #c9d2d9;
+
+  /* text */
+  --text: #1b2530;
+  --text-2: #3d4955;
+  --muted: #525f6b;
+  --faint: #5f6b77;
+  --on-accent: #ffffff;
+
+  /* brand */
+  --primary: #0f766e;
+  --primary-hover: #0b5f58;
+  --primary-soft: #e5f3f0;
+  --primary-ink: #0b5f58;
+  --primary-border: #b5dcd5;
+
+  /* semantic */
+  --success: #15803d;
+  --success-ink: #166534;
+  --success-soft: #e7f5ec;
+  --success-border: #b5e0c4;
+
+  --warning: #b45309;
+  --warning-ink: #92400e;
+  --warning-soft: #fdf2df;
+  --warning-border: #f1d49b;
+
+  --danger: #c62828;
+  --danger-ink: #b42318;
+  --danger-soft: #fdecea;
+  --danger-border: #f3bfba;
+
+  --info: #4338ca;
+  --info-ink: #3730a3;
+  --info-soft: #ecedfd;
+  --info-border: #c7cbf7;
+
+
+  --violet: #7e22ce; --violet-ink: #6b21a8; --violet-soft: #f3e8ff; --violet-border: #e0c6fb;
+  --sky: #0284c7; --sky-ink: #075985; --sky-soft: #e0f2fe; --sky-border: #b3dcf5;
+
+
+  --violet: #6d28d9; --violet-ink: #5b21b6; --violet-soft: #f1ebfd; --violet-border: #d6c5f7;
+  --sky: #0369a1; --sky-ink: #075985; --sky-soft: #e4f2fb; --sky-border: #b5dbf2;
+
+  /* elevation */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 32, 0.05);
+  --shadow: 0 4px 14px rgba(16, 24, 32, 0.08);
+  --shadow-lg: 0 18px 48px rgba(16, 24, 32, 0.18);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.22);
+
+  /* shape & density */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --control-h: 34px;
+  --sidebar-w: 248px;
+  --topbar-h: 52px;
+
+  /* type */
+  --font: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* legacy aliases (names used by existing stylesheets) */
+  --primary-dark: var(--primary-hover);
+  --text-dark: var(--text);
+  --border-dark: var(--border-strong);
+  --muted-light: var(--faint);
+  --white: var(--surface);
+  --surface-raised: var(--surface);
+  --field-bg: var(--field);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d1217;
+  --surface: #151b22;
+  --surface-2: #1a222a;
+  --surface-3: #232d37;
+  --field: #11171d;
+  --overlay: rgba(2, 6, 10, 0.68);
+
+  --border: #26313b;
+  --border-strong: #3a4753;
+
+  --text: #e8edf1;
+  --text-2: #c4cdd5;
+  --muted: #9ba8b4;
+  --faint: #8794a0;
+  --on-accent: #ffffff;
+
+  --primary: #0f8179;
+  --primary-hover: #139a90;
+  --primary-soft: rgba(45, 212, 191, 0.12);
+  --primary-ink: #4fd8c9;
+  --primary-border: rgba(45, 212, 191, 0.32);
+
+  --success: #2fbf71;
+  --success-ink: #62d996;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.30);
+
+  --warning: #e0a030;
+  --warning-ink: #f3b95f;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.32);
+
+  --danger: #d6403a;
+  --danger-ink: #ff948b;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.34);
+
+  --info: #7c86f5;
+  --info-ink: #a9b0ff;
+  --info-soft: rgba(129, 140, 248, 0.16);
+  --info-border: rgba(129, 140, 248, 0.36);
+
+
+  --violet: #b57bff; --violet-ink: #cfa8ff; --violet-soft: rgba(168, 85, 247, 0.16); --violet-border: rgba(168, 85, 247, 0.38);
+  --sky: #38a8e8; --sky-ink: #7cc8f5; --sky-soft: rgba(56, 189, 248, 0.14); --sky-border: rgba(56, 189, 248, 0.34);
+
+
+  --violet: #a78bfa; --violet-ink: #c4b5fd; --violet-soft: rgba(167,139,250,.16); --violet-border: rgba(167,139,250,.36);
+  --sky: #38a9e0; --sky-ink: #7cc8f2; --sky-soft: rgba(56,189,248,.14); --sky-border: rgba(56,189,248,.34);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.6);
+  --focus-ring: 0 0 0 3px rgba(79, 216, 201, 0.30);
+}

@@ -1,0 +1,33 @@
+namespace WorkshopOS.Application.VehicleExits.DTOs;
+
+public sealed record VehicleExitDto(
+    string Id,
+    string GatePassNumber,
+    string ClientId,
+    string Client,
+    string? ClientName,
+    string VehicleId,
+    string Fleet,
+    string? VehicleName,
+    string Status,
+    bool RepairsCompleted,
+    bool FinalInspectionDone,
+    bool CustomerApproval,
+    bool InvoiceSettled,
+    bool DocumentsReady,
+    bool ReplacedPartsReturned,
+    bool ProblemsReported,
+    bool RepairSummaryShared,
+    bool WarrantyExplained,
+    bool CustomerHandoverConfirmed,
+    string? RepairSummary,
+    string? ReportedProblems,
+    string? WarrantyNotes,
+    string? HandoverNotes,
+    string? Notes,
+    DateTime ExitDate,
+    DateTime? DeliveredAt,
+    bool IsDemo,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt);
+

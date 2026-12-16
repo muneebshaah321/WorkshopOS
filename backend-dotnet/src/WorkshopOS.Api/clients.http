@@ -1,0 +1,170 @@
+### WorkshopOS — Client Info API manual test script (REST Client / Rider / VS Code)
+### Base URL matches launchSettings.json (http profile, Development).
+### Model mirrors the frontend Client form: phone (international), optional email,
+### country required, vehicles with optional details + transmission/fuelType.
+
+@host = http://localhost:5199
+
+### 1. Create a client with one vehicle
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "Michael Chang",
+  "phone": "+1 555-010-1007",
+  "email": "michael.chang@example.com",
+  "country": "United States",
+  "city": "Austin",
+  "address": "2101 Walnut Hill Ln",
+  "notes": "Prefers SMS reminders.",
+  "vehicles": [
+    {
+      "make": "Toyota",
+      "model": "Camry",
+      "year": "2022",
+      "registrationNumber": "TX-784-KPL",
+      "vin": "4T1C11AK5PU123456",
+      "color": "Midnight Black",
+      "mileage": "42,300 km",
+      "transmission": "Automatic",
+      "fuelType": "Petrol"
+    }
+  ]
+}
+
+### 2. Create a client — duplicate email test (expect 409)
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "Metro Logistics",
+  "phone": "+1 555-010-2008",
+  "email": "michael.chang@example.com",
+  "country": "United States",
+  "city": "Round Rock",
+  "address": "44 Industrial Pkwy",
+  "notes": "Fleet account, invoiced monthly."
+}
+
+### 3. Create a client — validation failure (expect 400 with field errors)
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "X",
+  "phone": "abc",
+  "email": "not-an-email",
+  "country": ""
+}
+
+### 4. Create a client without email (optional field) and without vehicles
+POST {{host}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "Sarah Jenkins",
+  "phone": "+1 555-010-3011",
+  "country": "United States",
+  "city": "Austin",
+  "address": "900 Riverside Dr"
+}
+
+### 5. List clients (search + paging)
+GET {{host}}/api/clients?search=michael&page=1&pageSize=10
+
+### 6. List clients — search by vehicle registration number
+GET {{host}}/api/clients?search=TX-784
+
+### 7. Get client by id (replace {{clientId}})
+GET {{host}}/api/clients/{{clientId}}
+
+### 8. Update client (replace {{clientId}})
+### Non-null "vehicles" array replaces the whole vehicle set (by id).
+PUT {{host}}/api/clients/{{clientId}}
+Content-Type: application/json
+
+{
+  "name": "Michael Chang Jr.",
+  "phone": "+1 555-010-9999",
+  "email": "michael.chang@example.com",
+  "country": "United States",
+  "city": "Dallas",
+  "address": "2101 Walnut Hill Ln",
+  "notes": "Moved to Dallas.",
+  "vehicles": []
+}
+
+### 9. Add a vehicle (replace {{clientId}})
+POST {{host}}/api/clients/{{clientId}}/vehicles
+Content-Type: application/json
+
+{
+  "make": "Honda",
+  "model": "Civic",
+  "year": "2019",
+  "registrationNumber": "TX-442-MND",
+  "color": "Silver",
+  "mileage": "88,000 km",
+  "transmission": "Manual",
+  "fuelType": "Diesel"
+}
+
+### 10. Add a vehicle — invalid VIN (expect 400, VIN must be 1-17 alphanumeric)
+POST {{host}}/api/clients/{{clientId}}/vehicles
+Content-Type: application/json
+
+{
+  "make": "Honda",
+  "model": "Fit",
+  "year": "2019",
+  "registrationNumber": "TX-442-MND",
+  "vin": "BAD-VIN-123!",
+  "color": "Silver",
+  "mileage": "60,000 km",
+  "transmission": "Automatic",
+  "fuelType": "Petrol"
+}
+
+### 11. List client vehicles
+GET {{host}}/api/clients/{{clientId}}/vehicles
+
+### 12. Update a vehicle (replace {{clientId}} and {{vehicleId}})
+PUT {{host}}/api/clients/{{clientId}}/vehicles/{{vehicleId}}
+Content-Type: application/json
+
+{
+  "make": "Honda",
+  "model": "Civic EX",
+  "year": "2019",
+  "registrationNumber": "TX-442-MND",
+  "color": "Graphite Grey",
+  "mileage": "90,200 km",
+  "transmission": "Manual",
+  "fuelType": "Diesel"
+}
+
+### 13. Duplicate VIN across clients (expect 409)
+### Add a vehicle with VIN 4T1C11AK5PU123456 (owned by client from #1)
+POST {{host}}/api/clients/{{clientId}}/vehicles
+Content-Type: application/json
+
+{
+  "make": "Toyota",
+  "model": "Camry Copy",
+  "year": "2022",
+  "registrationNumber": "TX-999-DUP",
+  "vin": "4T1C11AK5PU123456",
+  "color": "Red",
+  "mileage": "1 km",
+  "transmission": "Automatic",
+  "fuelType": "Petrol"
+}
+
+### 14. Remove a vehicle (expect 204, then 404 if repeated)
+DELETE {{host}}/api/clients/{{clientId}}/vehicles/{{vehicleId}}
+
+### 15. Delete client (expect 204)
+DELETE {{host}}/api/clients/{{clientId}}
+
+### 16. Get deleted client (expect 404)
+GET {{host}}/api/clients/{{clientId}}
